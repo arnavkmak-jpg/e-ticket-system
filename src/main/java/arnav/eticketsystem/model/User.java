@@ -23,6 +23,6 @@ public class User {
     @Column (nullable = false)
     private String email;
 
-    @OneToMany (mappedBy = "Tickets")
+    @OneToMany (mappedBy = "user")
     private List<Tickets> tickets;
 }

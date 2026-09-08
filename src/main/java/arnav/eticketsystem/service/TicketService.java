@@ -45,7 +45,7 @@ public class TicketService {
                  .orElseThrow(()->new RuntimeException("User not found"));
         Events events = eventRepository.findById(request.eventID())
                 .orElseThrow(()->new RuntimeException("Event not found"));
-        ticketRepository.findByUserAndEvent(user,events)  // checks if both the user and events already exists for a ticket if they do we learn the ticket is already booked
+        ticketRepository.findByUserAndEvents(user,events)  // checks if both the user and events already exists for a ticket if they do we learn the ticket is already booked
                 .ifPresent(tickets -> {throw new BadRequestException("ticket already booked");});
 
         if (events.getAvailableSeats()<=0){
@@ -90,7 +90,7 @@ public class TicketService {
         Events events = eventRepository.findById(eventID) // check if the event exists
                 .orElseThrow(()->new NotFoundException("Event not found"));
 
-        return ticketRepository.findByEvent(events) // return the list of tickets for a following event
+        return ticketRepository.findByEvents(events) // return the list of tickets for a following event
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());

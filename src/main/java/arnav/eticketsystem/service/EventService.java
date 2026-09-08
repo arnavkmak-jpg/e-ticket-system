@@ -91,7 +91,7 @@ public class EventService {
     }
 
     public List<EventResponse> getBetweenPrice(Double min, Double max){ // get a list of all events between the minimum and maximum price range
-        return eventRepository.findBetweenPrice(min,max)
+        return eventRepository.findByPriceBetween(min,max)
                 .stream()
                 .map(this::toResponse)
                 .collect(Collectors.toList());

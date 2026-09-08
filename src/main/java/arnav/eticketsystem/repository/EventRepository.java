@@ -14,7 +14,7 @@ public interface EventRepository extends JpaRepository<Events,Long> {
     Optional<Events> findByCategory(EventsCategory category);
     Optional<Events> findByVenue(String venue);
     Optional<Events> findByDate(LocalDate date);
-    Optional<Events> findBetweenPrice(Double minPrice, Double maxPrice);
+    Optional<Events> findByPriceBetween(Double minPrice, Double maxPrice);
 
 
 }

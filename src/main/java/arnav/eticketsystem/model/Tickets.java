@@ -32,6 +32,6 @@ public class Tickets {
     private User user;
 
     @ManyToOne
-    @JoinColumn (name = "event_id")
+    @JoinColumn (name = "events_id")
     private Events events;
 }

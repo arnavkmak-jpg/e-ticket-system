@@ -12,6 +12,6 @@ import java.util.Optional;
 @Repository
 public interface TicketRepository extends JpaRepository<Tickets,Long> {
     List<Tickets> findByUser(User user);
-    List<Tickets> findByEvent(Events events);
-    Optional<Tickets> findByUserAndEvent(User user, Events events);
+    List<Tickets> findByEvents(Events events);
+    Optional<Tickets> findByUserAndEvents(User user, Events events);
 }

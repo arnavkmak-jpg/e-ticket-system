@@ -39,6 +39,6 @@ public class Events {
     @Column (nullable = false)
     private Double price;
 
-    @OneToMany (mappedBy = "Tickets")
+    @OneToMany (mappedBy = "events")
     private List<Tickets> tickets;
 }
