@@ -5,6 +5,7 @@ import lombok.*;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.List;
 
 
 @Setter
@@ -37,4 +38,7 @@ public class Events {
     private Integer availableSeats;
     @Column (nullable = false)
     private Double price;
+
+    @OneToMany (mappedBy = "Tickets")
+    private List<Tickets> tickets;
 }

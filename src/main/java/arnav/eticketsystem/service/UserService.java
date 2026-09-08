@@ -2,6 +2,8 @@ package arnav.eticketsystem.service;
 
 import arnav.eticketsystem.dto.UserRequest;
 import arnav.eticketsystem.dto.UserResponse;
+import arnav.eticketsystem.exception.BadRequestException;
+import arnav.eticketsystem.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
 import arnav.eticketsystem.model.User;
 import org.springframework.stereotype.Service;
@@ -27,7 +29,7 @@ public class UserService {
     // 1. CREATE
     public UserResponse addUser(UserRequest request){
         userRepository.findByEmail(request.email())
-                .ifPresent(user -> {throw new RuntimeException("User already exists");}); // check if the user with the email already exists
+                .ifPresent(user -> {throw new BadRequestException("User already exists");}); // check if the user with the email already exists
 
         User user = User.builder() // using @Builder annotation of lombok to make a custom constructor
                 .name(request.name())
@@ -48,7 +50,7 @@ public class UserService {
     public UserResponse getUserByEmail(String email){
         return userRepository.findByEmail(email) // check if user exists by email put it in toResponse method if it does exist or throw exception if it does not
                 .map(this::toResponse)
-                .orElseThrow(()-> new RuntimeException("Email does not exist"));
+                .orElseThrow(()-> new NotFoundException("User not found"));
 
 
     }
@@ -57,7 +59,7 @@ public class UserService {
     @Transactional
     public UserResponse updateUser(Long id, UserRequest request){
         User user = userRepository.findById(id) // check if the user exists by id throw exception if it does not
-                .orElseThrow(()->new RuntimeException("id does not exist"));
+                .orElseThrow(()->new NotFoundException("User not found"));
 
         if (request.name()!=null && !Objects.equals(user.getName(),request.name())){
             user.setName(request.name());
@@ -71,7 +73,7 @@ public class UserService {
     // 4. DELETE
     public void deleteUser(Long id){
         User user = userRepository.findById(id) // check if the user exists by id if it does not throw an exception
-                .orElseThrow(()->new RuntimeException("id does not exist"));
+                .orElseThrow(()->new NotFoundException("User not found"));
         userRepository.delete(user); // delete the user
 
 

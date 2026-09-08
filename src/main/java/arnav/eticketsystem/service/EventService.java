@@ -2,6 +2,8 @@ package arnav.eticketsystem.service;
 
 import arnav.eticketsystem.dto.EventRequest;
 import arnav.eticketsystem.dto.EventResponse;
+import arnav.eticketsystem.exception.BadRequestException;
+import arnav.eticketsystem.exception.NotFoundException;
 import arnav.eticketsystem.model.Events;
 import arnav.eticketsystem.model.EventsCategory;
 import arnav.eticketsystem.repository.EventRepository;
@@ -36,7 +38,7 @@ public class EventService {
     // 1- CREATE
     public EventResponse addEvent(EventRequest request){
         eventRepository.findByName(request.name()) // check if the event name is present if it is present throw exception
-                .ifPresent(event -> {throw new RuntimeException("Event already exists");});
+                .ifPresent(event -> {throw new BadRequestException("Event already exists");});
 
         Events events = Events.builder() // using lombok to create a custom local constructor
                 .name(request.name())
@@ -63,7 +65,7 @@ public class EventService {
     public EventResponse getByName(String name){ // get by event name
         return eventRepository.findByName(name)
                 .map(this::toResponse)
-                .orElseThrow(()->new RuntimeException("Event not found"));
+                .orElseThrow(()->new NotFoundException("Event not found"));
     }
 
     public List<EventResponse> getByCategory(EventsCategory category){  // get a list of all events by category
@@ -100,7 +102,7 @@ public class EventService {
     @Transactional
     public EventResponse updateEvent(Long id, EventRequest request){
         Events events = eventRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Event not found"));
+                .orElseThrow(()->new NotFoundException("Event not found"));
 
         if (request.name()!=null && !Objects.equals(events.getName(),request.name())){ // checks for all fields if they are valid
             events.setName(request.name());
@@ -133,7 +135,7 @@ public class EventService {
 
     public void deleteEvent(Long id){ // method for deleting an event
         Events events = eventRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("Event not found"));
+                .orElseThrow(()->new NotFoundException("Event not found"));
         eventRepository.delete(events);
 
     }
